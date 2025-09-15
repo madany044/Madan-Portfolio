@@ -1,0 +1,148 @@
+:root {
+  --main-color: #e94e77;
+  --background: #f8fafd;
+  --section-bg: #fff;
+  --accent: #141c3a;
+  --shadow: 0 4px 24px rgba(149, 157, 165, 0.15);
+}
+
+/* Main layout */
+body {
+  background: var(--background);
+  font-family: 'Poppins', 'Ubuntu', sans-serif;
+  color: var(--accent);
+}
+section {
+  background: var(--section-bg);
+  margin: 2rem auto;
+  max-width: 1100px;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 3rem 2rem;
+}
+.navbar {
+  background: var(--main-color);
+  box-shadow: var(--shadow);
+}
+.menu-list li a {
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transition: color 0.2s;
+}
+.menu-list li a:hover {
+  color: var(--accent);
+}
+
+/* Typing animation (if using JS lib) */
+.typing-text {
+  font-size: 1.6rem;
+  color: var(--main-color);
+  font-weight: bold;
+  /* Add JS lib styles as needed */
+}
+
+/* About Section */
+.about-text {
+  background: var(--main-color);
+  color: #fff;
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  padding: 2rem;
+}
+.about-image img {
+  border-radius: 50%;
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  box-shadow: 0 8px 32px rgba(233, 78, 119, 0.25);
+  margin-bottom: 1.5rem;
+}
+
+/* Skills - Progress Bars */
+.skill-bar {
+  margin-bottom: 15px;
+}
+.skill-title {
+  font-weight: 500;
+}
+.progress {
+  background: #eee;
+  border-radius: 6px;
+  overflow: hidden;
+  height: 12px;
+  margin: 7px 0;
+}
+.progress span {
+  display: block;
+  height: 100%;
+  background: var(--main-color);
+  width: 85%; /* Example: adjust per skill */
+}
+
+/* Certificate Grid */
+.certificate-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.certificate-card {
+  flex: 1 1 220px;
+  background: #fafbfc;
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  padding: 1rem;
+  text-align: center;
+  transition: transform 0.2s;
+}
+.certificate-card:hover {
+  transform: translateY(-4px) scale(1.04);
+}
+
+/* Projects Section */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+  gap: 1.5rem;
+}
+.project-card {
+  background: rgba(20,28,58,0.85);
+  color: #fff;
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  padding: 1.25rem;
+  transition: box-shadow 0.2s;
+}
+.project-card:hover {
+  box-shadow: 0 8px 24px rgba(233, 78, 119, 0.18);
+}
+
+/* Contact */
+.contact-form input, .contact-form textarea {
+  border: 1px solid #eee;
+  border-radius: 6px;
+  padding: 0.75rem;
+  margin-bottom: 1.15rem;
+  width: 100%;
+  font-size: 1rem;
+}
+
+.btn {
+  background: var(--main-color);
+  color: #fff;
+  border: none;
+  font-weight: 600;
+  padding: 0.75rem 2rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.footer {
+  background: var(--accent);
+  color: #fff;
+  border-radius: 0 0 12px 12px;
+  font-size: 1rem;
+  padding: 1.2rem 0;
+  margin: 0;
+  text-align: center;
+}

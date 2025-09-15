@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css?family=Poppins:400,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #8855ff;
+      --secondary: #2d2d48;
+      --bg: #191927;
+      --accent: #ffd86b;
+      --surface: #24243c;
+      --card: #2f2f50;
+      --radius: 18px;
+      --shadow: 0 6px 32px rgba(160, 120, 254, 0.13);
+    }
+    body {
+      background: var(--bg);
+      color: #fff;
+      font-family: 'Poppins', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+    }
+    header {
+      position: sticky; top: 0;
+      width: 100%;
+      background: var(--surface);
+      z-index: 10;
+      box-shadow: var(--shadow);
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 4vw;
+    }
+    .logo {
+      font-weight: bold;
+      letter-spacing: 2px;
+      font-size: 2rem;
+      color: var(--primary);
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.5vw;
+    }
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 1.05rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .hero {
+  position: relative;
+  height: 90vh;
+  background: linear-gradient(135deg, #6e56f8, #bba1f7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  text-align: center;
+  padding: 0 1rem;
+  overflow: hidden;
+}
+
+.animated-bg {
+  position: absolute;
+  top: -30%;
+  left: -30%;
+  width: 160%;
+  height: 160%;
+  background: radial-gradient(circle, rgba(255,255,255,0.2) 20%, transparent 70%);
+  animation: moveBackground 30s linear infinite;
+  z-index: 0;
+  filter: blur(120px);
+}
+
+@keyframes moveBackground {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(20px, 20px); }
+  100% { transform: translate(0, 0); }
+}
+
+
+.cta-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.btn {
+  padding: 0.85rem 2.5rem;
+  border-radius: 30px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  border: none;
+  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.primary-btn {
+  background: #ffd86b;
+  color: #2f2f50;
+}
+
+.primary-btn:hover {
+  background: #ffdf9b;
+}
+
+.outline-btn {
+  background: transparent;
+  border: 2px solid #ffd86b;
+  color: #ffd86b;
+}
+
+.outline-btn:hover {
+  background: #ffd86b;
+  color: #2f2f50;
+}
+
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  font-size: 1.6rem;
+  color: #ffd86bcc;
+}
+
+.social-icons a:hover {
+  color: #fff;
+}
+
+    .section {
+      width: 90%;
+      max-width: 1020px;
+      margin: 3.8rem auto 2rem;
+      border-radius: var(--radius);
+      background: var(--card);
+      box-shadow: var(--shadow);
+      padding: 2.5rem 1.7rem;
+      position: relative;
+    }
+    h3.section-title {
+      color: var(--accent);
+      font-size: 2.1rem;
+      margin-bottom: 1.3rem;
+      letter-spacing: 1px;
+      text-align: left;
+    }
+    /* Skills Grid */
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-top: 1.2rem;
+    }
+    .skill {
+      background: var(--surface);
+      flex: 1 1 175px;
+      min-width: 140px;
+      border-radius: 12px;
+      padding: 1.1rem 1rem 1.35rem;
+      box-shadow: 0 2px 8px #8855ff18;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .skill i { font-size: 2.3rem; color: var(--primary); margin-bottom: 0.5em; }
+    .skill-title { font-weight: 700; letter-spacing: 1px; margin-bottom: 0.4em; }
+    .skill-bar-bg {
+      width: 100%; height: 8px; border-radius: 4px;
+      background: #302c58;
+      margin-top: 0.3em;
+      position: relative;
+    }
+    .skill-bar { background: var(--primary); height: 8px; border-radius: 4px; }
+    /* Certificates */
+    .certificates-row {
+      display: flex; flex-wrap: wrap; gap: 1.2rem; margin-top: 1.1rem;
+    }
+    .cert-card {
+      background: #232349;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px #ffd86b19;
+      flex: 1 1 230px;
+      padding: 1.1rem 1rem 0.7rem;
+      display: flex; flex-direction: column; align-items: flex-start;
+      min-width: 180px;
+      margin-bottom: 0.8rem;
+    }
+    .cert-card img { width: 46px; margin-bottom: 0.7em; }
+    .cert-card .cert-title { font-weight: 600; color: var(--accent); }
+    .cert-card .cert-org { font-size: 0.93em; color: #fff8; margin-bottom: 3px; }
+    .cert-card .cert-date { font-size: 0.8em; color: #fffa; }
+    /* About/Editor Style */
+    .about-editor {
+      background: #191927;
+      border-radius: 14px;
+      font-family: 'Fira Mono', 'Menlo', monospace;
+      color: #eaeaea;
+      font-size: 1.07em;
+      box-shadow: 0 6px 32px #8855ff09;
+      padding: 2.1rem 1.3rem;
+      white-space: pre-line;
+      
+    }
+    /* Responsive Styles */
+    @media (max-width: 880px) {
+      .skills-grid, .certificates-row { flex-direction: column; }
+      .nav-links { gap: 0.8rem; }
+      .section { padding: 2rem 0.5rem; }
+    }
+    @media (max-width: 650px) {
+      .logo { font-size: 1.4rem;}
+      nav {padding: 1rem 1vw;}
+      .hero {padding: 2.1rem 1vw;}
+      h3.section-title {font-size:1.3rem;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo">MADAN Y</div>
+      <div class="nav-links">
+        <a href="#hero">Home</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#certificates">Certificates</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <section id="hero" class="section hero-section">
+  <div class="hero-card">
+    <h1>Hello, I'm <span class="highlight">Madan Y</span></h1>
+    <h2><span id="typed-wrapper"><span id="typed">Full Stack Developer</span></span></h2>
+    <p>
+      Building modern, scalable web applications and data solutions with passion and creativity.
+    </p>
+    <div class="cta-buttons">
+      <a href="#contact" class="btn primary-btn">Get in Touch</a>
+      <a href="Resume.pdf" download class="btn outline-btn">Download Resume</a>
+      <a href="Resume.pdf" target="_blank" class="btn outline-btn">View Resume</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-section {
+  display: flex;
+  justify-content: center;
+  padding: 4rem 1.5rem;
+}
+
+.hero-card {
+  background: linear-gradient(135deg, #2e2a55, #3a376f);
+  color: #e0e4ff;
+  max-width: 720px;
+  padding: 3rem 2.5rem;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(138, 115, 235, 0.55);
+  text-align: center;
+}
+
+.hero-card h1 {
+  font-size: 3rem;
+  margin-bottom: 0.3rem;
+}
+
+.hero-card h1 .highlight {
+  color: #ffd86b;
+  font-weight: 700;
+}
+
+.hero-card h2 {
+  font-size: 1.8rem;
+  margin-bottom: 1.2rem;
+  color: #b6aefa;
+}
+
+.hero-card p {
+  font-size: 1.2rem;
+  margin-bottom: 2.5rem;
+  color: #c7c9f3cc;
+}
+
+.cta-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 0.9rem 2.4rem;
+  border-radius: 28px;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  transition: background-color 0.3s ease;
+}
+
+.primary-btn {
+  background: #ffd86b;
+  color: #2f2f50;
+}
+
+.primary-btn:hover {
+  background: #fff299;
+}
+
+.outline-btn {
+  background: transparent;
+  border: 2px solid #ffd86b;
+  color: #ffd86b;
+}
+
+.outline-btn:hover {
+  background: #ffd86b;
+  color: #2f2f50;
+}
+
+</style>
+
+
+ <section class="section" id="about">
+  <h3 class="section-title">About Me</h3>
+  <div class="about-card">
+      <p>
+      I’m a <span class="highlight">passionate developer</span> who loves turning ideas into <strong>meaningful digital experiences</strong>. With a solid foundation in <em>web development</em> and <em>data science</em>, I enjoy <strong>solving problems creatively</strong> and building solutions that make a difference. <span class="italic-highlight">Constant learning and growth</span> drive me, and I thrive on challenges that push me to improve every day.
+    </p>
+    <p>
+      Whether it’s crafting <strong>sleek user interfaces</strong>, designing <strong>robust backend systems</strong>, or analyzing data to uncover insights, I aim to deliver work that’s <span class="highlight">clean</span>, <span class="highlight">efficient</span>, and <span class="highlight">user-friendly</span>. <strong>Let’s build something great together.</strong>
+    </p>
+    <p class="motto">
+      <q>Learn deeply. Build boldly. Share generously.</q>
+    </p>
+  </div>
+</section>
+
+<style>
+  .about-card {
+  max-width: 700px;
+  background: linear-gradient(135deg, #2e2a55, #3a376f);
+  color: #e0e4ff;
+  padding: 2.5rem 2rem;
+  margin: 1.5rem auto 3rem;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(138, 115, 235, 0.55);
+  line-height: 1.6;
+  font-size: 1.1rem;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.highlight {
+  color: #ffd86b;
+  font-weight: 700;
+}
+
+.italic-highlight {
+  font-style: italic;
+  color: #b6aefa;
+  font-weight: 600;
+}
+
+</style>
+
+
+  <section class="section" id="skills">
+  <h3 class="section-title">Skills</h3>
+  <div class="skills-grid">
+    <div class="skill">
+      <i class="fab fa-html5"></i>
+      <div class="skill-title">HTML5</div>
+      <div class="skill-bar-bg"><div class="skill-bar" style="width:92%"></div></div>
+    </div>
+    <div class="skill">
+      <i class="fab fa-css3-alt"></i>
+      <div class="skill-title">CSS3</div>
+      <div class="skill-bar-bg"><div class="skill-bar" style="width:88%"></div></div>
+    </div>
+    <div class="skill">
+      <i class="fab fa-js-square"></i>
+      <div class="skill-title">JavaScript</div>
+      <div class="skill-bar-bg"><div class="skill-bar" style="width:86%"></div></div>
+    </div>
+    <div class="skill">
+      <i class="fab fa-python"></i>
+      <div class="skill-title">Python</div>
+      <div class="skill-bar-bg"><div class="skill-bar" style="width:83%"></div></div>
+    </div>
+    <div class="skill">
+      <i class="fab fa-react"></i>
+      <div class="skill-title">React</div>
+      <div class="skill-bar-bg"><div class="skill-bar" style="width:80%"></div></div>
+    </div>
+     <div class="skill">
+    <i class="fab fa-node-js"></i>
+    <div class="skill-title">Node.js</div>
+    <div class="skill-bar-bg"><div class="skill-bar" style="width:77%"></div></div>
+    </div>
+    <div class="skill">
+      <i class="fab fa-git-alt"></i>
+      <div class="skill-title">Git</div>
+      <div class="skill-bar-bg"><div class="skill-bar" style="width:85%"></div></div>
+    </div>
+    <div class="skill">
+      <i class="fas fa-database"></i>
+      <div class="skill-title">SQL</div>
+      <div class="skill-bar-bg"><div class="skill-bar" style="width:78%"></div></div>
+    </div>
+    <div class="skill">
+      <i class="fas fa-laptop-code"></i>
+      <div class="skill-title">Web Development</div>
+      <div class="skill-bar-bg"><div class="skill-bar" style="width:90%"></div></div>
+    </div>
+    <div class="skill">
+    <i class="fas fa-chart-line"></i>
+    <div class="skill-title">Data Science</div>
+    <div class="skill-bar-bg"><div class="skill-bar" style="width:75%"></div></div>
+  </div>
+  </div>
+</section>
+
+ <section id="projects" class="section">
+  <h3 class="section-title">Projects</h3>
+  <div id="project-grid" class="project-grid"></div>
+  <button id="load-more-btn">Load More</button>
+</section>
+
+<script>
+  const projects = [
+    {
+      title: 'Fictional-Web-App',
+      desc: 'A modern web app for a fictional coffee shop , built with Next.js, Tailwind CSS, and Strapi CMS.',
+      github: 'https://github.com/madany044/Fictional-Web-App.git'
+    },
+    {
+      title: 'Full Stack E-Commerce WebSite',
+      desc: 'A modern, responsive, and scalable online shopping platform.',
+      github: 'https://github.com/madany044/Full-Stack-E-Commerce-Website.git'
+    },
+    {
+      title: 'Phishing-Websites-URL-Detection',
+      desc: 'A machine learning-based phishing website detection system, designed to help users determine whether a given website URL is legitimate or potentially malicious.',
+      github: 'https://github.com/madany044/Phishing-Websites-URL-Detection.git'
+    },
+    {
+      title: 'kaamsevak-',
+      desc: 'KaamSevak is a web-based platform that connects daily wage workers with clients in need of services.',
+      github: 'https://github.com/madany044/kaamsevak-.git'
+    },
+    {
+      title: 'One-Campus',
+      desc: 'One-Campus is platform which unites many individual platforms to a single platform.',
+      github: 'https://github.com/madany044/OneCampus.git'
+    }
+  ];
+
+  let visibleCount = 3;
+  const grid = document.getElementById('project-grid');
+  const btn = document.getElementById('load-more-btn');
+
+  function renderProjects() {
+    grid.innerHTML = '';
+    projects.slice(0, visibleCount).forEach(p => {
+      const card = document.createElement('div');
+      card.className = 'project-card';
+      card.innerHTML = `
+        <h4>${p.title}</h4>
+        <p>${p.desc}</p>
+        <a href="${p.github}" target="_blank" class="github-btn" aria-label="GitHub link for ${p.title}">View on GitHub</a>
+      `;
+      grid.appendChild(card);
+    });
+    btn.style.display = visibleCount >= projects.length ? 'none' : 'inline-block';
+  }
+
+  btn.addEventListener('click', () => {
+    visibleCount += 2;
+    renderProjects();
+  });
+
+  renderProjects();
+</script>
+
+<style>
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.4rem;
+    margin-top: 1rem;
+  }
+  .project-card {
+    background: #2e2d50;
+    border-radius: 14px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 18px rgba(160, 140, 255, 0.18);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    color: #eee;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 30px rgba(160, 140, 255, 0.38);
+  }
+  .project-card h4 {
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+    color: #ffd86b;
+  }
+  .project-card p {
+    font-size: 1rem;
+    flex-grow: 1;
+    margin-bottom: 1rem;
+    color: #ccc;
+  }
+  .github-btn {
+    align-self: flex-start;
+    padding: 0.5rem 1.3rem;
+    background: #7357ff;
+    border-radius: 28px;
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 3px 10px #7357ff99;
+    transition: background 0.25s ease;
+  }
+  .github-btn:hover,
+  .github-btn:focus {
+    background: #a48bff;
+    box-shadow: 0 5px 18px #a48bffbb;
+    outline: none;
+  }
+  #load-more-btn {
+    margin-top: 1rem;
+    padding: 0.75rem 2rem;
+    font-weight: 700;
+    font-size: 1.1rem;
+    border-radius: 30px;
+    cursor: pointer;
+    background: #ffd86b;
+    color: #2f2f50;
+    border: none;
+    transition: background 0.3s ease;
+  }
+  #load-more-btn:hover {
+    background: #ffeb94;
+  }
+</style>
+
+<section id="certificates" class="section">
+  <h3 class="section-title">Certificates</h3>
+  <div id="certificate-grid" class="certificate-grid"></div>
+  <button id="load-cert-btn">Load More</button>
+
+  <!-- Modal for viewing certificate -->
+  <div id="cert-modal" class="modal" style="display:none;">
+    <div class="modal-content">
+      <span class="close-btn" id="modal-close">&times;</span>
+      <h4 id="modal-cert-name"></h4>
+      <img id="modal-cert-img" src="" alt="Certificate Image" />
+    </div>
+  </div>
+</section>
+
+<script>
+  const certificates = [
+    {name: 'Internship Offer Letter', img: 'certificates/offer-letter.png'},
+    {name: 'Internship Certificate', img: 'certificates/internship-certificate.png'},
+    {name: 'Python For Data Science', img: 'certificates/IBM-Certificate.png'},
+    {name: 'Data Analytics Job Simulation', img: 'certificates/delloite-certificate.png'},
+    {name: 'TCS ION', img: 'certificates/tcs-ion-certificate.png'},
+    {name: 'SQL', img: 'certificates/scaller-certificate.png'},
+    {name: 'Machine Learning', img: 'certificates/machine-learning-certificate.png'},
+    {name: 'Cyber Serucity Job Simulation', img: 'certificates/cyber-security-certificate.png'},
+    {name: 'Data Science & Analytics', img: 'certificates/hp-certificate.png'},
+    // Add more certificates here
+  ];
+
+  let visibleCertCount = 3;
+  const certGrid = document.getElementById('certificate-grid');
+  const certBtn = document.getElementById('load-cert-btn');
+  const modal = document.getElementById('cert-modal');
+  const modalImg = document.getElementById('modal-cert-img');
+  const modalName = document.getElementById('modal-cert-name');
+  const modalClose = document.getElementById('modal-close');
+
+  function renderCertificates() {
+    certGrid.innerHTML = '';
+    certificates.slice(0, visibleCertCount).forEach((c, i) => {
+      const card = document.createElement('div');
+      card.className = 'certificate-card';
+      card.setAttribute('data-index', i);
+      card.innerHTML = `
+        <img src="${c.img}" alt="${c.name} badge" />
+        <div class="cert-name">${c.name}</div>
+      `;
+      card.addEventListener('click', () => openModal(i));
+      certGrid.appendChild(card);
+    });
+    certBtn.style.display = visibleCertCount >= certificates.length ? 'none' : 'inline-block';
+  }
+
+  function openModal(index) {
+    modal.style.display = 'block';
+    modalImg.src = certificates[index].img;
+    modalName.textContent = certificates[index].name;
+  }
+
+  function closeModal() {
+    modal.style.display = 'none';
+    modalImg.src = '';
+    modalName.textContent = '';
+  }
+
+  certBtn.addEventListener('click', () => {
+    visibleCertCount += 3;
+    renderCertificates();
+  });
+
+  modalClose.addEventListener('click', closeModal);
+
+  window.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+
+  renderCertificates();
+</script>
+
+<style>
+  .certificate-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.3rem;
+    justify-content: center;
+    margin-top: 1rem;
+  }
+  .certificate-card {
+    background: #201f40;
+    border-radius: 15px;
+    padding: 1rem;
+    width: 180px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(255, 215, 107, 0.15);
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .certificate-card:hover {
+    transform: scale(1.08);
+    box-shadow: 0 8px 38px rgba(255, 215, 107, 0.45);
+  }
+  .certificate-card img {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    margin-bottom: 0.65rem;
+    border-radius: 10px;
+  }
+  .cert-name {
+    color: #ffd96a;
+    font-weight: 600;
+    font-size: 1.05rem;
+    letter-spacing: 0.04em;
+  }
+  #load-cert-btn {
+    margin-top: 1.5rem;
+    padding: 0.7rem 1.7rem;
+    font-weight: 700;
+    font-size: 1rem;
+    border-radius: 30px;
+    cursor: pointer;
+    background: #ffd86b;
+    color: #222;
+    border: none;
+    transition: background 0.3s ease;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  #load-cert-btn:hover {
+    background: #ffeb94;
+  }
+
+  /* Modal styles */
+  .modal {
+    position: fixed;
+    z-index: 999;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.7);
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-content {
+    background-color: #232349;
+    padding: 1.8rem;
+    border-radius: 14px;
+    max-width: 480px;
+    width: 90%;
+    position: relative;
+    text-align: center;
+    color: #ffd96a;
+  }
+  .modal-content img {
+    max-width: 100%;
+    border-radius: 10px;
+    margin-top: 1rem;
+  }
+  .close-btn {
+    position: absolute;
+    right: 1rem;
+    top: 0.7rem;
+    color: #ffd86b;
+    font-size: 1.8rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.2s ease;
+  }
+  .close-btn:hover {
+    color: #fff;
+  }
+</style>
+
+
+ <section id="contact" class="section">
+  <h3 class="section-title">Contact</h3>
+  <div class="contact-info">
+    <p><i class="fas fa-envelope"></i> <a href="madanmadany2004@gmail.com">madanmadany2004@gmail.com</a></p>
+    <p><i class="fas fa-phone-alt"></i> <a href="tel:9353240289">9353240289</a></p>
+    <p><i class="fab fa-github"></i> <a href="https://github.com/madany044" target="_blank">https://github.com/madany044</a></p>
+    <p><i class="fab fa-linkedin"></i> <a href="https://www.linkedin.com/in/madan-y-7813b0307" target="_blank">LinkedIN</a></p>
+    <!-- Add other contact/social icons and links similarly -->
+  </div>
+</section>
+
+<style>
+.contact-info {
+  max-width: 480px;
+  margin: 0 auto;
+  background: #24243c;
+  border-radius: 15px;
+  padding: 2rem 2.5rem;
+  color: #eee;
+  font-size: 1.15rem;
+  box-shadow: 0 6px 24px rgba(138, 115, 235, 0.3);
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+.contact-info p {
+  margin-bottom: 1.3rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.contact-info i {
+  color: #ffd86b;
+  font-size: 1.4rem;
+  min-width: 24px;
+  transition: color 0.3s ease;
+}
+
+.contact-info a {
+  color: #ffd86b;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.contact-info a:hover,
+.contact-info a:focus {
+  color: #fff;
+  outline: none;
+}
+
+.contact-info p:hover i {
+  color: #fff;
+}
+</style>
+
+
+  <script>
+let index = 0;
+function nextProject() {
+  const cards = document.querySelectorAll('.project-card');
+  cards[index].classList.remove('active');
+  index = (index + 1) % cards.length;
+  cards[index].classList.add('active');
+  
+}
+</script>
+
+<!-- ...all your other sections (projects, testimonials, about, etc.)... -->
+
+<!-- Place this at the very end, just before </body> -->
+<div id="modal" style="display:none; position:fixed; top:20%; left:50%; transform:translateX(-50%); background:#191927; color:#fff; padding:2rem; z-index:99; border-radius:18px;">
+  <h4 id="modal-title"></h4>
+  <p id="modal-content"></p>
+  <button onclick="closeModal()">Close</button>
+</div>
+
+<script>
+const projectDetails = {
+  project1: { title: "Project 1 Title", content: "Your full project story, process, and results go here." },
+  project2: { title: "Project 2 Title", content: "Another case study description." }
+};
+function openDetails(projectId) {
+  document.getElementById('modal-title').textContent = projectDetails[projectId].title;
+  document.getElementById('modal-content').textContent = projectDetails[projectId].content;
+  document.getElementById('modal').style.display = 'block';
+}
+function closeModal() {
+  document.getElementById('modal').style.display = 'none';
+}
+</script>
+</body>
+</html>
